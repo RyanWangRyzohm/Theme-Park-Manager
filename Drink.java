@@ -6,15 +6,12 @@ public class Drink implements Holdable {
         this.name = name;
         this.price = price;
     }
-    public void changeName(String target, String name) {
-        if(this.name != null && this.name.equals(target)) {
+    public void changeName(String name) {
+        if(this.name != null) {
             this.name = name;
     }
-    public int changePrice(String name, int price) {
-        if (this.name != null && this.name.equals(name)) {
-            this.price = price;
-        }
-        return this.price;
+    public void changePrice(int price) {
+        this.price = price;
     }
 
     public String getName() {
