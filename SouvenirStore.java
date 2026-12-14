@@ -1,0 +1,1 @@
+public class SouvenirStore implements Purchasable
