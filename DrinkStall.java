@@ -17,7 +17,15 @@ public class DrinkStall implements Purchasable {
   public int calculateOrderPrice(int amount) {
         return amount * this.price;
   }
-  
+
+  public Guest serveGuest() {
+    return line.poll();
+  }
+
+  public void addGuestLine(Guest guest) {
+    if(name.removeGuest(guest)) {
+      line.add(guest);
+  }
 
 
 }
