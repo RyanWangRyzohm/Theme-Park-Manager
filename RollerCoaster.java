@@ -33,6 +33,11 @@ public class RollerCoaster implements Ridable{
     public RollerCoaster(){
         this("no name given", 0, 0, 0, 0);
     }
+
+    /**
+     * Adds guest to line unless null
+     * @param guest     the guest added to the line
+     */
     @Override
     public void addGuestLine(Guest guest){
         if(guest!=null){
@@ -43,6 +48,11 @@ public class RollerCoaster implements Ridable{
             System.out.println("guest offered does not exist");
         }
     }
+
+    /**
+     * Removes a guest from the line
+     * @return      the removed guest
+     */
     @Override
     public Guest removeGuestLine(){
         if(!queue.isEmpty()){
@@ -58,6 +68,11 @@ public class RollerCoaster implements Ridable{
 
 
     }
+
+    /**
+     * Removes a ride cycle worth of guests if queue has more guests than capacity or all leftover guests from the queue if insufficient
+     * @return      the arraylist of removed guests
+     */
     @Override
     public ArrayList<Guest> cycle(){
         ArrayList<Guest> removedGuests = new ArrayList<>();
@@ -86,6 +101,10 @@ public class RollerCoaster implements Ridable{
 
         return removedGuests;
     }
+
+    /**
+     * Calculates the wait time of a line in cycle count
+     */
     @Override
     public void calculateWaits(){
         double waitTime=0;
