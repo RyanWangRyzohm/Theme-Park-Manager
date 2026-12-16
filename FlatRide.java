@@ -66,14 +66,14 @@ public class FlatRide implements Ridable{
                 for(int i=0; i<cycleCap; i++){
                     removedGuests.add(removeGuestLine());
                 }
-                System.out.println("Cycled full train: "+cycleCap+" riders");
+                System.out.println("Cycled full ride: "+cycleCap+" riders");
             }
             else if(!queue.isEmpty()){
                 int remainingGuests = queue.size();
                 for(int i=0; i<remainingGuests; i++){
                     removedGuests.add(removeGuestLine());
                 }
-                System.out.println("Cycled partially full train: "+remainingGuests+" riders");
+                System.out.println("Cycled partially full ride: "+remainingGuests+" riders");
             }
             else{
                 System.out.println("Not cycled: empty queue");

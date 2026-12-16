@@ -4,4 +4,5 @@ public interface Ridable{
     Guest removeGuestLine();
     ArrayList<Guest> cycle();
     void calculateWaits();
+    String getName();
 }
