@@ -1,1 +1,3 @@
-public class Restroom
+public class Restroom{
+
+}

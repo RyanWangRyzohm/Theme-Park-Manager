@@ -1,6 +1,8 @@
 import java.util.LinkedList;
 
 public interface Holdable{
-    void changeName(String target, String name);
-    int changePrice(String name, int price);
+    void changeName(String name);
+    void changePrice(double price);
+    String getName();
+    double getPrice();
   }

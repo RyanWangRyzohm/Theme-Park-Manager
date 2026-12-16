@@ -135,5 +135,20 @@ public class RollerCoaster implements Ridable{
         }
 
     }
+    public String getName(){
+        return name;
+    }
+    public int getCycleCap(){
+        return cycleCap;
+    }
+    public double getHeight(){
+        return height;
+    }
+    public double getSpeed(){
+        return speed;
+    }
+    public double getLength(){
+        return length;
+    }
 
 }
