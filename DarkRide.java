@@ -3,11 +3,21 @@ import java.util.Queue;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Represents a dark ride which contains a rider queue
+ */
 public class DarkRide implements Ridable{
     private String name;
     private int cycleCap;
     private double length;
     private Queue<Guest> queue;
+
+    /**
+     * instantiates a dark ride
+     * @param name the name of the ride
+     * @param cycleCap how many riders per cycle
+     * @param length track length
+     */
     public DarkRide(String name, int cycleCap, double length){
         this.name=name;
         this.cycleCap=cycleCap;

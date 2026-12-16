@@ -1,10 +1,19 @@
 import java.util.ArrayList;
 
+/**
+ * Automated, non-interactive test runner for verifying core behavior,
+ * queue ordering, capacity limits, and edge cases in Theme Park Manager.
+ */
 public class ParkTester {
 
     private static int passed = 0;
     private static int failed = 0;
 
+    /**
+     * Runs all test suites and reports total passed and failed checks.
+     *
+     * @param args command-line arguments (unused)
+     */
     public static void main(String[] args) {
         testParkListCountsAndNulls();
         testRideCapacityAndQueueOrder();
@@ -20,6 +29,12 @@ public class ParkTester {
         }
     }
 
+    /**
+     * Records a single assertion result and prints a pass/fail status line.
+     *
+     * @param condition expected boolean result of the check
+     * @param testName  short description of what is being verified
+     */
     private static void check(boolean condition, String testName) {
         if (condition) {
             passed++;
@@ -30,6 +45,10 @@ public class ParkTester {
         }
     }
 
+    /**
+     * Tests Guest creation, unique IDs, and adding/removing valid and null
+     * objects across Park collections.
+     */
     private static void testParkListCountsAndNulls() {
         Park park = new Park("Test Park");
         Guest g1 = new Guest("Ava");
@@ -79,6 +98,10 @@ public class ParkTester {
         check(true, "All attraction, stall, and restroom add/remove methods handle valid and null objects");
     }
 
+    /**
+     * Tests ride cycle capacity limits, boarding order, and removing remaining
+     * queued guests until the line is empty.
+     */
     private static void testRideCapacityAndQueueOrder() {
         // Capacity = 2, with 3 guests queued -> cycle() should board exactly 2 and leave 1 in line
         RollerCoaster coaster = new RollerCoaster("CoasterCap2", 2, 80.0, 45.0, 1200.0);
@@ -101,6 +124,10 @@ public class ParkTester {
         check(coaster.removeGuestLine() == null, "Line is now empty after removing third guest");
     }
 
+    /**
+     * Tests FIFO serving/processing order and empty-line null returns for
+     * food stalls, drink stalls, souvenir stores, and restrooms.
+     */
     private static void testStallAndRestroomQueueBehavior() {
         FoodStall food = new FoodStall("Burger Barn");
         DrinkStall drink = new DrinkStall("Smoothie Bar");
@@ -131,6 +158,10 @@ public class ParkTester {
         check(restroom.useRestroom() == null, "Restroom returns null when line is empty");
     }
 
+    /**
+     * Tests zero-capacity ride behavior and empty-line operations across
+     * FlatRide and DarkRide instances.
+     */
     private static void testEmptyAndBoundaryEdgeCases() {
         RollerCoaster zeroCapCoaster = new RollerCoaster("ZeroCap", 0, 40.0, 25.0, 500.0);
         Guest g1 = new Guest("EdgeGuest");

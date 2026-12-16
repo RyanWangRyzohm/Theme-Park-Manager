@@ -3,6 +3,9 @@ import java.util.Queue;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Represents a rollercoaster that lines riders in a queue
+ */
 public class RollerCoaster implements Ridable{
     private String name;
     private int cycleCap;
@@ -10,6 +13,15 @@ public class RollerCoaster implements Ridable{
     private double speed;
     private double length;
     private Queue<Guest> queue;
+
+    /**
+     * instantiates a rollercoaster object
+     * @param name name of the coaster
+     * @param cycleCap riders cycled per run
+     * @param height max height of ride
+     * @param speed top speed of ride
+     * @param length length of ride track
+     */
     public RollerCoaster(String name, int cycleCap, double height, double speed, double length){
         this.name=name;
         this.cycleCap=cycleCap;

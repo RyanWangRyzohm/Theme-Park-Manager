@@ -3,10 +3,19 @@ import java.util.Queue;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+/**
+ * Represents a flat ride which lines riders in a queue
+ */
 public class FlatRide implements Ridable{
     private String name;
     private int cycleCap;
     private Queue<Guest> queue;
+
+    /**
+     * Instantiates a flat ride
+     * @param name name of the ride
+     * @param cycleCap riders cycled per run
+     */
     public FlatRide(String name, int cycleCap){
         this.name=name;
         this.cycleCap=cycleCap;
